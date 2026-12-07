@@ -1,6 +1,10 @@
 // Preloaded only in CLI subprocess tests. All bank RPC and Keychain reads are synthetic.
 import {Entry} from "@napi-rs/keyring";
 import assert from "node:assert/strict";
+import {mock} from "node:test";
+
+// Both CLI invocations sync the same Pacific statement day, even across UTC midnight.
+mock.timers.enable({apis:["Date"], now:new Date("2026-11-30T03:00:00Z")});
 
 Entry.prototype.getPassword = () => JSON.stringify({redirectUrl:"http://127.0.0.1:1234/callback",
   client:{client_id:"fixture"},tokens:{access_token:"fixture",scope:"internal"}});
@@ -16,7 +20,7 @@ globalThis.fetch = async (url,init={}) => {
     result = {protocolVersion:message.params.protocolVersion,capabilities:{tools:{}},serverInfo:{name:"fixture",version:"1"}};
   } else {
     assert.equal(message.method,"tools/call");
-    const row = {id:"purchase",date:new Date().toISOString().slice(0,10)+"T12:00:00Z",
+    const row = {id:"purchase",date:"2026-11-29T20:00:00Z",
       amount:"1.25",status:"POSTED",type:"PURCHASE",merchant:"Example"};
     const feeds = {
       get_bank_accounts:{bank_accounts:[{id:"checking",name:"Checking",account_type:"CHECKING",current_balance:"15.00"}]},
