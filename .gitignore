@@ -1,0 +1,7 @@
+/node_modules/
+/activity*.xlsx
+/activity*.qfx
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal

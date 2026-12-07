@@ -1,0 +1,26 @@
+{
+  "name": "moneyfile",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@napi-rs/keyring": "2.1.2",
+    "read-excel-file": "9.3.23"
+  },
+  "version": "0.1.0",
+  "bin": {
+    "moneyfile": "bin/moneyfile.mjs"
+  },
+  "scripts": {
+    "test": "node --test *.test.mjs design/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "files": [
+    "bin/",
+    "book/",
+    "*.mjs",
+    "!*.test.mjs",
+    "DESIGN.md"
+  ]
+}
